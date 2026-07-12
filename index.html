@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duke Vibington</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Duke Vibington's personal website. Minimalist portfolio and showcase of open source repositories.">
+  <meta name="author" content="Duke Vibington">
+  <meta property="og:title" content="Duke Vibington">
+  <meta property="og:description" content="Duke Vibington's personal website. Minimalist portfolio and showcase of open source repositories.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/logos/transparent.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Logo, Name, and Bio -->
+    <header class="fade-in delay-0" id="header">
+      <div class="header-main">
+        <div id="logo-container"></div>
+        <div class="header-text">
+          <h1 class="profile-name-header" id="profile-name">dukevibington</h1>
+          <p class="profile-subtitle-header" id="profile-subtitle">A curated archive of vibe-coded, local-first utilities built to eliminate daily digital friction.</p>
+          <p class="italic-muted" id="profile-location" style="display: none;"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Projects / GitHub Repositories Section -->
+    <section class="fade-in delay-1" id="projects-section">
+      <h2>Repositories</h2>
+      <div id="projects-list">
+        <!-- Dynamically Populated -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="fade-in delay-2">
+      <div class="footer-content">
+        <div class="footer-links" id="footer-links">
+          <!-- Dynamically Populated -->
+        </div>
+        <div class="copyright" id="copyright">© 2026</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Config Data File -->
+  <script src="config.js"></script>
+  
+  <!-- Content Loader Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Fallback in case CONFIG is not loaded properly
+      const data = window.CONFIG || {
+        profile: {
+          name: "dukevibington",
+          avatarSvg: null,
+          title: "dukevibington",
+          subtitle: "is a repository of my vibedcoded local first set of quality of life apps.",
+          location: "Based in the digital ether.",
+          socials: []
+        },
+        experience: [],
+        repositories: []
+      };
+
+      // Set Document Title
+      document.title = data.profile.title;
+
+      // Render Logo / Avatar
+      // Render Logo / Avatar
+      const logoContainer = document.getElementById("logo-container");
+      if (data.profile.avatarUrl) {
+        logoContainer.innerHTML = `<img src="${data.profile.avatarUrl}" alt="${data.profile.name} logo" class="logo-img">`;
+      } else if (data.profile.avatarSvg) {
+        logoContainer.innerHTML = data.profile.avatarSvg;
+      }
+
+      // Render Profile Bio
+      document.getElementById("profile-name").textContent = data.profile.name;
+      document.getElementById("profile-subtitle").textContent = data.profile.subtitle;
+      
+      const locationEl = document.getElementById("profile-location");
+      if (data.profile.location) {
+        locationEl.textContent = data.profile.location;
+        locationEl.style.display = "block";
+      } else {
+        locationEl.style.display = "none";
+      }
+
+      // Render Repositories List
+      const projectsList = document.getElementById("projects-list");
+      if (data.repositories && data.repositories.length > 0) {
+        data.repositories.forEach(repo => {
+          const link = document.createElement("a");
+          link.href = repo.url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.className = "list-item";
+          link.id = `repo-${repo.name.replace(/\./g, '-')}`;
+          
+          const content = document.createElement("div");
+          content.className = "list-item-content";
+          
+          const repoTitle = document.createElement("span");
+          repoTitle.className = "list-item-title";
+          repoTitle.textContent = repo.name;
+          
+          const repoDesc = document.createElement("span");
+          repoDesc.className = "list-item-desc";
+          repoDesc.textContent = repo.description;
+          
+          content.appendChild(repoTitle);
+          content.appendChild(repoDesc);
+          
+          const meta = document.createElement("div");
+          meta.className = "list-item-meta";
+          
+          if (repo.language) {
+            const lang = document.createElement("span");
+            lang.textContent = repo.language;
+            meta.appendChild(lang);
+          }
+          
+          if (repo.platform) {
+            const separator = document.createTextNode(" • ");
+            meta.appendChild(separator);
+            
+            const plat = document.createElement("span");
+            plat.textContent = repo.platform;
+            meta.appendChild(plat);
+          }
+          
+          if (repo.stars !== undefined) {
+            const separator = document.createTextNode(" • ");
+            meta.appendChild(separator);
+            
+            const stars = document.createElement("span");
+            stars.innerHTML = `★&nbsp;${repo.stars}`;
+            meta.appendChild(stars);
+          }
+          
+          link.appendChild(content);
+          link.appendChild(meta);
+          projectsList.appendChild(link);
+        });
+      } else {
+        document.getElementById("projects-section").style.display = "none";
+      }
+
+      // Render Footer Links
+      const footerLinks = document.getElementById("footer-links");
+      if (data.profile.socials && data.profile.socials.length > 0) {
+        data.profile.socials.forEach((social, idx) => {
+          const aFoot = document.createElement("a");
+          aFoot.href = social.url;
+          aFoot.target = "_blank";
+          aFoot.rel = "noopener noreferrer";
+          aFoot.textContent = social.name === "Email" ? "Contact" : social.name;
+          aFoot.id = `footer-link-${social.name.toLowerCase()}`;
+          footerLinks.appendChild(aFoot);
+        });
+      }
+
+      // Set copyright year to current year
+      const currentYear = new Date().getFullYear();
+      document.getElementById("copyright").innerHTML = `
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="width: 10px; height: 10px; display: inline-block; vertical-align: middle; margin-right: 4px;" aria-hidden="true">
+          <path d="M42 35 C42 25, 47 25, 47 45 M58 35 C58 25, 53 25, 53 45" fill="none" stroke="currentColor"/>
+          <path d="M36 50 C36 43, 64 43, 64 50 C64 62, 36 62, 36 50" fill="currentColor"/>
+        </svg> © ${currentYear}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg: #030712;
+  /* Deep slate-blue/navy, almost black */
+  --fg: #f8fafc;
+  /* Very light slate white */
+  --muted: #94a3b8;
+  /* Slate-blue gray for descriptions */
+  --muted-dark: #475569;
+  /* Darker slate-blue/gray for italics and static borders */
+  --border: #1e293b;
+  /* Sleek slate-blue borders */
+  --border-hover: #3b82f6;
+  /* Premium royal blue for hover lines */
+  --selection-bg: #3b82f6;
+  --selection-fg: #ffffff;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Selection styling */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+/* Container */
+.container {
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+header {
+  padding-top: 4rem;
+  padding-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-main {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+}
+
+.profile-name-header {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.profile-subtitle-header {
+  font-family: var(--font-sans);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-svg,
+.logo-img {
+  height: 100%;
+  width: auto;
+  max-height: 3.5rem;
+  color: var(--fg);
+  display: block;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo-svg:hover,
+.logo-img:hover {
+  transform: rotate(45deg);
+}
+
+section {
+  margin-bottom: 4rem;
+}
+
+h2 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--fg);
+  margin-bottom: 1rem;
+  margin-top: 5rem;
+}
+
+p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 1rem;
+}
+
+p span.highlight {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+p.italic-muted {
+  font-style: italic;
+  color: var(--muted-dark);
+  font-size: 13px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Dynamic list items */
+.list-item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 0;
+  transition: border-color 0.3s ease;
+}
+
+.list-item-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.list-item-title {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.list-item-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 0.35rem;
+  font-weight: 400;
+}
+
+.list-item-meta {
+  font-family: var(--font-mono);
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.list-item::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--border-hover);
+  transition: width 0.3s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .list-item:hover::after {
+    width: 100%;
+  }
+
+  .list-item:hover {
+    border-color: var(--border-hover);
+  }
+
+  .list-item:hover .list-item-meta {
+    color: var(--fg);
+  }
+}
+
+/* Social links list */
+.socials-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.socials-list li a {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--fg);
+  transition: color 0.2s ease;
+}
+
+.socials-list li a:hover {
+  color: var(--muted);
+}
+
+/* Horizontal Rule */
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 4rem 0;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  height: 12.5rem;
+}
+
+.footer-content {
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--fg);
+}
+
+.copyright {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-0 {
+  animation-delay: 0.05s;
+}
+
+.delay-1 {
+  animation-delay: 0.15s;
+}
+
+.delay-2 {
+  animation-delay: 0.25s;
+}
+
+.delay-3 {
+  animation-delay: 0.35s;
+}
+
+.delay-4 {
+  animation-delay: 0.45s;
+}
+
+.delay-5 {
+  animation-delay: 0.55s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  header {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  footer {
+    height: 8rem;
+  }
+
+  .list-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .list-item-meta {
+    margin-top: 0.25rem;
+  }
+}
